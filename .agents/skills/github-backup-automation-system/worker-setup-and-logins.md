@@ -9,7 +9,7 @@ description: >-
 # Backup Worker Setup & Logins
 
 > [!IMPORTANT]
-> **CODEBASE-SPECIFIC SCOPE**: This skill is strictly specific to the **GitHub Backup Automation System** (`github-backup-automation-system`) backup worker in `src/services/github-backup-worker/`.
+> **CODEBASE-SPECIFIC SCOPE**: This skill is strictly specific to the **Holdfast** repository (`github-backup-automation-system`) backup worker in `src/services/github-backup-worker/`.
 
 ---
 

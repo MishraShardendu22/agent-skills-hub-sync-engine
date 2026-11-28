@@ -13,7 +13,7 @@ description: >-
 # Dependency Maintenance
 
 > [!IMPORTANT]
-> **CODEBASE-SPECIFIC SCOPE**: This skill is strictly specific to the **GitHub Backup Automation System** (`github-backup-automation-system`): its ledger, scripts, Makefile targets, the weekly update, merge gate and Security Audit workflows, and the five services' toolchains.
+> **CODEBASE-SPECIFIC SCOPE**: This skill is strictly specific to the **Holdfast** repository (`github-backup-automation-system`): its ledger, scripts, Makefile targets, the weekly update, merge gate and Security Audit workflows, and the five services' toolchains.
 
 ---
 

@@ -8,7 +8,7 @@ description: >-
 # Agentic Observatory Service Workflow
 
 > [!IMPORTANT]
-> **CODEBASE-SPECIFIC SCOPE**: This skill is strictly specific to the **GitHub Backup Automation System** (`github-backup-automation-system`). It guides agents on modifying and extending `src/services/github-backup-observatory/`.
+> **CODEBASE-SPECIFIC SCOPE**: This skill is strictly specific to the **Holdfast** repository (`github-backup-automation-system`). It guides agents on modifying and extending `src/services/github-backup-observatory/`.
 
 ---
 

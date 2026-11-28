@@ -2,13 +2,13 @@
 name: github-backup-architecture
 scope: codebase-github-backup-automation-system
 description: >-
-  Comprehensive system architecture, inter-service communication protocols, database schema, and deployment boundaries for the GitHub Backup Automation System monorepo.
+  Comprehensive system architecture, inter-service communication protocols, database schema, and deployment boundaries for the Holdfast monorepo.
 ---
 
-# GitHub Backup Automation System — Architecture Guide
+# Holdfast — Architecture Guide
 
 > [!IMPORTANT]
-> **CODEBASE-SPECIFIC SCOPE**: This skill is strictly specific to the **GitHub Backup Automation System** (`github-backup-automation-system`). It provides concrete architecture, schema, and deployment runbooks for this codebase.
+> **CODEBASE-SPECIFIC SCOPE**: This skill is strictly specific to the **Holdfast** repository (`github-backup-automation-system`). It provides concrete architecture, schema, and deployment runbooks for this codebase.
 
 ---
 

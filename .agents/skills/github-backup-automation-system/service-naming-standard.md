@@ -2,14 +2,14 @@
 name: service-naming-standard
 scope: codebase-github-backup-automation-system
 description: >-
-  Strict naming and directory conventions for the GitHub Backup Automation System
+  Strict naming and directory conventions for the Holdfast
   applications, services, commands, containers, and deployment references.
 ---
 
-# GitHub Backup Automation System Naming Standard
+# Holdfast Naming Standard
 
 > [!IMPORTANT]
-> **CODEBASE-SPECIFIC SCOPE**: This skill is strictly specific to the **GitHub Backup Automation System** repository.
+> **CODEBASE-SPECIFIC SCOPE**: This skill is strictly specific to the **Holdfast** repository (`github-backup-automation-system`).
 
 ## Canonical Product Units
 

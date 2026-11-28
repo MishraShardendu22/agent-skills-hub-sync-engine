@@ -2,13 +2,13 @@
 name: github-backup-automation-system
 scope: codebase-github-backup-automation-system
 description: >-
-  System architecture, inter-service topology, database schemas, and AI observatory development runbooks for the GitHub Backup Automation System monorepo.
+  System architecture, inter-service topology, database schemas, and AI observatory development runbooks for the Holdfast monorepo.
 ---
 
-# GitHub Backup Automation System — AI Agent Skills Suite
+# Holdfast — AI Agent Skills Suite
 
 > [!IMPORTANT]
-> **CODEBASE-SPECIFIC SCOPE**: These skills are strictly specific to the **GitHub Backup Automation System** (`github-backup-automation-system`). They provide concrete architecture topologies, service boundaries, and AI agent observatory runbooks for this codebase.
+> **CODEBASE-SPECIFIC SCOPE**: These skills are strictly specific to the **Holdfast** repository (`github-backup-automation-system`). They provide concrete architecture topologies, service boundaries, and AI agent observatory runbooks for this codebase.
 
 ---
 
