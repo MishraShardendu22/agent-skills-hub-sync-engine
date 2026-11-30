@@ -78,6 +78,12 @@ the `anti-slop` skill, checked by `scripts/check-anti-slop.sh` (or `make anti-sl
   footer) and their design layer live in `marketing.css`. Anything two apps would want goes into
   the design system instead.
 
+Dates and times from an API render through the app's time components (in the dashboard
+`<LocalTime>`, `<LocalClock>` and `<RunDuration>`), never through `formatDate`, `toLocale*String`
+or `suppressHydrationWarning` directly, so the server and the browser render the same text and
+every time names its zone. The `/analytics` chart's day labels are the one exception (see the
+dashboard README, "Times and running runs").
+
 ## 3. Rule: Theme follows the device, with no toggle
 
 `tokens.css` is dark by default and applies the light values under `prefers-color-scheme: light`
