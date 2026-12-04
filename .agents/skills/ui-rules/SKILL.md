@@ -46,6 +46,13 @@ the `anti-slop` skill, checked by `scripts/check-anti-slop.sh` (or `make anti-sl
   `Dialog`, `Dropdown`, `Tabs`/`Tab`, `Pagination`, the `AppShell`/`Sidebar`/`TreeNode` family, `GitHubIcon`.
   An app keeps no UI primitives of its own: a missing piece is added to the library and released.
   For client navigation pass `component={Link}` to `ButtonLink`, `NavCard` and `ListRow`.
+- The dashboard sends a Content-Security-Policy on every page (its `src/lib/csp.ts`, issue #514):
+  scripts only by Next.js' per-request nonce or added by such a script, connections only to its own
+  origin (plus the PostHog host and its assets host when `NEXT_PUBLIC_POSTHOG_HOST` is a full URL,
+  and Ahrefs when `AHREFS_SITE_KEY` is set), no frames. An inline `<script>` goes into
+  `src/lib/head-script.ts` (allowed by its hash), and a new third-party host, image source or iframe
+  goes into `csp.ts` in the same change; otherwise the browser refuses it and `tests/e2e` fails on
+  the console error.
 - The public pages' browser JavaScript has a budget (`lighthouserc.json`, 120 KB of script), and
   React and Next.js take about 108 KB brotli of it. Import components from the package root,
   `@mishrashardendu22/observatory-ui`: 0.3.0 has no per-component entry points, and the build keeps
