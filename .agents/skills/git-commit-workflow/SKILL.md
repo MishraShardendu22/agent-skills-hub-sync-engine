@@ -25,7 +25,7 @@ This skill defines the **Commit Design Taxonomy**, commit classification standar
 
 ## 2. Commit Design Taxonomy & Classification
 
-All commits in repositories adhering to this standard MUST be classified under one of the standard commit categories outlined below:
+All commits in repositories adhering to this standard MUST be classified under one of the standard commit categories outlined below. Keep the subject line (`<type>(<scope>): <message>`) within 72 characters; put the rest in the body.
 
 ```text
 ┌─────────────────────────────────────────────────────────────────────────┐
@@ -50,8 +50,9 @@ All commits in repositories adhering to this standard MUST be classified under o
 - **Purpose**: Adding new functional capabilities, API endpoints, worker tasks, AI agent tools, connector vault integrations, or background services.
 - **Format**: `feat(<scope>): <short imperative description>`
 - **Criteria**: Introduces new executable functionality. Must include all necessary code and interfaces for that specific feature slice.
-- **Allowed Scopes**: `backend`, `frontend`, `worker`, `agent`, `connectors`, `storage`, `mcp`, `api`, `auth`
+- **Allowed Scopes**: `backend`, `frontend`, `worker`, `agent`, `connectors`, `storage`, `mcp`, `api`, `auth`, `deploy`
 - **Examples**:
+  - `feat(deploy): pass the OAuth client settings to identity`
   - `feat(agent): add model multi-key automatic failover client`
   - `feat(worker): implement SHA-256 archive checksum verification`
   - `feat(connectors): add AES-256 encrypted credential vault`
@@ -65,8 +66,9 @@ All commits in repositories adhering to this standard MUST be classified under o
   - Performance: `perf(<scope>): <short imperative description>`
   - Restructuring: `refactor(<scope>): <short imperative description>`
 - **Criteria**: Code maintains 100% backward compatibility and passes existing test suites while delivering measurable efficiency or architectural clarity gains.
-- **Allowed Scopes**: `db`, `vector`, `api`, `backend`, `worker`, `cache`, `websocket`, `frontend`, `agent`
+- **Allowed Scopes**: `db`, `vector`, `api`, `backend`, `worker`, `cache`, `websocket`, `frontend`, `agent`, `auth`
 - **Examples**:
+  - `refactor(auth): issue OAuth secrets under the holdfast_ prefixes`
   - `perf(db): add GIN index on logs for sub-millisecond full-text queries`
   - `perf(agent): cache model capability registry in-memory`
   - `refactor(backend): consolidate WebSocket hub client connection lifecycle`
@@ -78,12 +80,14 @@ All commits in repositories adhering to this standard MUST be classified under o
 - **Purpose**: Resolving runtime defects, unexpected panics, unhandled exceptions, race conditions, type mismatches, network timeout errors, or security alerts.
 - **Format**: `fix(<scope>): <short imperative description>`
 - **Criteria**: Addresses a specific malfunction or regression. The commit message body should explain the root cause and the fix applied.
-- **Allowed Scopes**: `agent`, `docker`, `ci`, `db`, `auth`, `api`, `worker`, `frontend`
+- **Allowed Scopes**: `agent`, `docker`, `ci`, `db`, `auth`, `api`, `worker`, `frontend`, `mcp`, `deploy`
 - **Examples**:
   - `fix(agent): prevent session crash by rotating API key on 429 rate limit`
   - `fix(docker): enable --ignore-scripts in builder for pnpm 10 compatibility`
   - `fix(db): ensure migration applies idempotent alter column statement`
   - `fix(ci): resolve toolchain version mismatch in GitHub Actions runner`
+  - `fix(mcp): reject a server URL that has a path`
+  - `fix(deploy): strip the leading v from the release image tag`
 
 ---
 
@@ -140,10 +144,11 @@ All commits in repositories adhering to this standard MUST be classified under o
 - **Purpose**: Updating repository guides, architecture documents, system diagrams, Agent skills (`.agents/skills/`), and developer setup instructions.
 - **Format**: `docs(<scope>): <short imperative description>`
 - **Criteria**: Changes strictly confined to Markdown files, diagrams, or inline documentation.
-- **Allowed Scopes**: `architecture`, `skills`, `deployment`, `readme`
+- **Allowed Scopes**: `architecture`, `skills`, `deployment`, `readme`, `mcp`
 - **Examples**:
   - `docs(skills): document commit design taxonomy and CLI tooling guide`
   - `docs(deployment): document automated CI/CD pipeline and branching runbooks`
+  - `docs(mcp): document connecting a remote MCP client`
 
 ---
 
