@@ -40,13 +40,13 @@ This skill provides procedures for maintaining database integrity, executing dat
 
 ## 3. Backup & Disaster Recovery Runbook
 
-On the self-hosted machine the database is dumped by `ghb` (`deploy/selfhost/README.md#backups`): a nightly systemd timer, and a dump before every migration.
+On the self-hosted machine the database is dumped by `holdfast` (`deploy/selfhost/README.md#backups`): a nightly systemd timer, and a dump before every migration.
 
 ```bash
-sudo ghb backup                 # dump + encrypted settings copy now (/var/backups/ghb; retention in the README)
-sudo ghb backup verify          # restore the newest dump into a scratch database and compare rows
-sudo ghb volumes init           # owner step: own volumes for the dumps and the image registry
-sudo ghb restore latest         # or: sudo ghb restore <file>
+sudo holdfast backup                 # dump + encrypted settings copy now (/var/backups/holdfast; retention in the README)
+sudo holdfast backup verify          # restore the newest dump into a scratch database and compare rows
+sudo holdfast volumes init           # owner step: own volumes for the dumps and the image registry
+sudo holdfast restore latest         # or: sudo holdfast restore <file>
 ```
 
 Encrypted copies in S3-compatible storage (`BACKUP_S3_*`) are restored with `deploy/shared/db-backup/restore.sh` ([`deploy/shared/README.md`](../../../deploy/shared/README.md#restore-a-dump)).
