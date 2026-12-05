@@ -212,10 +212,15 @@ any `hover:-translate-y-` utility.
   theme's success badge is under 4.5:1).
 - A new public page is listed in four places: `PUBLIC_PAGES` in `src/content/site.ts` (the
   sitemap, `llms.txt` and the metadata test read it), `PUBLIC_PATHS` in `src/lib/auth/gate.ts`
-  (else the login gate sends it to `/signin`), `PUBLIC_PATHS` in `src/lib/analytics/privacy.ts`
+  (`src/lib/auth/gate.test.ts` fails until it is), `PUBLIC_PATHS` in `src/lib/analytics/privacy.ts`
   (else replay masks it and records it like an app page) and `PAGES` in
   `scripts/lighthouse-dashboard.sh`. `src/content/public-pages.test.ts` fails until the gate and
   the privacy rules list every `PUBLIC_PAGES` path.
+- A new app page under `src/app/(app)/` with a new first segment goes into `APP_PAGE_PREFIXES` in
+  `src/lib/auth/gate.ts`, or the login gate leaves it open to signed-out visitors (any other path
+  gets the 404 page); `src/lib/auth/gate.test.ts` fails until it is listed. The test also reads route
+  handlers and metadata files (`opengraph-image`, `sitemap`) and every first-segment folder, and a
+  folder that holds no route goes into its `NON_ROUTE_DIRS`.
 - The company and policy pages (`/about`, `/contact`, `/terms`, `/privacy`, `/refund`) use
   `LegalPage` (`src/components/marketing/LegalPage.tsx`): from 1024px a 240px sticky index (the
   hub's pages in two groups from `LEGAL_HUB`, then the page's sections), a 48px gap and a 720px
