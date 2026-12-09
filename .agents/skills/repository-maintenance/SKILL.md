@@ -46,7 +46,7 @@ On the self-hosted machine the database is dumped by `holdfast` (`deploy/selfhos
 sudo holdfast backup                 # dump + encrypted settings copy now (/var/backups/holdfast; retention in the README)
 sudo holdfast backup verify          # restore the newest dump into a scratch database and compare rows
 sudo holdfast volumes init           # owner step: own volumes for the dumps and the image registry
-sudo holdfast restore latest         # or: sudo holdfast restore <file>
+sudo holdfast restore latest         # or: sudo holdfast restore <file>; dumps the live database first, swaps in only a checked load
 ```
 
 Encrypted copies in S3-compatible storage (`BACKUP_S3_*`) are restored with `deploy/shared/db-backup/restore.sh` ([`deploy/shared/README.md`](../../../deploy/shared/README.md#restore-a-dump)).
