@@ -46,13 +46,10 @@ the `anti-slop` skill, checked by `scripts/check-anti-slop.sh` (or `make anti-sl
   `Dialog`, `Dropdown`, `Tabs`/`Tab`, `Pagination`, the `AppShell`/`Sidebar`/`TreeNode` family, `GitHubIcon`.
   An app keeps no UI primitives of its own: a missing piece is added to the library and released.
   For client navigation pass `component={Link}` to `ButtonLink`, `NavCard` and `ListRow`.
-- The dashboard sends a Content-Security-Policy on every page (its `src/lib/csp.ts`, issue #514):
-  scripts only by Next.js' per-request nonce or added by such a script, connections only to its own
-  origin (plus the PostHog host and its assets host when `NEXT_PUBLIC_POSTHOG_HOST` is a full URL,
-  and Ahrefs when `AHREFS_SITE_KEY` is set), no frames. An inline `<script>` goes into
-  `src/lib/head-script.ts` (allowed by its hash), and a new third-party host, image source or iframe
-  goes into `csp.ts` in the same change; otherwise the browser refuses it and `tests/e2e` fails on
-  the console error.
+- An app may send a Content-Security-Policy. A new inline `<script>`, third-party host, image
+  source or iframe is allowed in that policy in the same change, or the browser refuses it; the
+  repository's codebase skill under `.agents/skills/` names the app's policy file and its rules
+  (its architecture guide, the dashboard's Content-Security-Policy).
 - The public pages' browser JavaScript has a budget (`lighthouserc.json`, 120 KB of script), and
   React and Next.js take about 108 KB brotli of it. Import components from the package root,
   `@mishrashardendu22/observatory-ui`: 0.3.0 has no per-component entry points, and the build keeps
@@ -173,8 +170,11 @@ any `hover:-translate-y-` utility.
   How it works, Pricing and Docs (only while the server setting `DOCS_URL` is set) from 960px; below, a labelled Menu button (`MobileMenu.tsx`:
   `aria-expanded`; Escape, a click outside, a click on one of its links or focus leaving it
   closes it) opens them in a sheet, and below 640px the outline button moves there too. The
-  marketing pages render on each request (`dynamic = "force-dynamic"` on the marketing layout:
-  `APP_URL` and `DOCS_URL` are the serving machine's) and read no cookie or header. Calls to action go to `/pricing`, `/signin` and `/billing` (starting a plan) or the docs site
+  marketing pages are static (`revalidate = 300` on the marketing layout): the running server
+  renders each once with its own settings (`APP_URL`, `DOCS_URL` are the serving machine's; the
+  cache handler `src/lib/render-cache.mjs` never serves the copies built in CI), and Cloudflare
+  may keep them. So they read no cookie, header or session; anything per visitor (consent,
+  currency, sign-in state) runs in the browser, and the proxy sets no cookie on them. Calls to action go to `/pricing`, `/signin` and `/billing` (starting a plan) or the docs site
   (`DOCS_URL`); never to the private repository (its URLs answer 404 to visitors) or into the
   app. It never claims what the product does not do (the source is proprietary-licensed, not
   "open source"; the server runs on one self-hosted machine, not on a cloud platform).
@@ -210,12 +210,15 @@ any `hover:-translate-y-` utility.
   `src/content/pricing.ts`; its FAQPage JSON-LD repeats
   the visible questions word for word. A status is an icon and a word, not a `Badge` (the light
   theme's success badge is under 4.5:1).
-- A new public page is listed in four places: `PUBLIC_PAGES` in `src/content/site.ts` (the
+- A new public page is listed in six places: `PUBLIC_PAGES` in `src/content/site.ts` (the
   sitemap, `llms.txt` and the metadata test read it), `PUBLIC_PATHS` in `src/lib/auth/gate.ts`
   (`src/lib/auth/gate.test.ts` fails until it is), `PUBLIC_PATHS` in `src/lib/analytics/privacy.ts`
-  (else replay masks it and records it like an app page) and `PAGES` in
-  `scripts/lighthouse-dashboard.sh`. `src/content/public-pages.test.ts` fails until the gate and
-  the privacy rules list every `PUBLIC_PAGES` path.
+  (else replay masks it and records it like an app page), `PAGES` in
+  `scripts/lighthouse-dashboard.sh`, `PUBLIC_PAGES` in `deploy/selfhost/holdfast` (else a deploy
+  leaves Cloudflare's copy of the previous release) and the Cache Rule's expression in
+  `deploy/selfhost/README.md` (else Cloudflare does not keep it). `src/content/public-pages.test.ts`
+  fails until the gate and the privacy rules list every `PUBLIC_PAGES` path, and
+  `src/app/(marketing)/caching.test.ts` until `holdfast` and the rule do.
 - A new app page under `src/app/(app)/` with a new first segment goes into `APP_PAGE_PREFIXES` in
   `src/lib/auth/gate.ts`, or the login gate leaves it open to signed-out visitors (any other path
   gets the 404 page); `src/lib/auth/gate.test.ts` fails until it is listed. The test also reads route
