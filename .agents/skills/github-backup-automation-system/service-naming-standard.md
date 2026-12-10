@@ -37,7 +37,7 @@ The repository uses `src/apps/` for user-facing applications, `src/services/` fo
    - `cmd/github-backup-worker/`
    - `cmd/github-backup-mcp/`
 3. Built binaries use the same canonical executable names: `github-backup-api`, `github-backup-identity`, `github-backup-runs`, `github-backup-insights`, `github-backup-notify`, `github-backup-billing`, `github-backup-worker`, and `github-backup-mcp`.
-4. Docker Compose service keys, container names, and CI build labels use the canonical product name.
+4. The root `docker-compose.yml`'s service keys and container names, its local image tags and the pre-push hook's image build labels use `holdfast-<unit>` (`holdfast-api:local`, ADR 0024); the directories and binaries above keep their names until the rename's later steps. Two service keys stay unprefixed on purpose: `postgres` and `caddy` (their containers are `holdfast-postgres` and `holdfast-caddy`), because the key is the compose DNS name the other services use (`postgres:5432` in `x-database-url`, `http://caddy:8080`), and so do the gateway's network aliases (`identity`, `runs`, ...); `tests/test_local_image_names.py` exempts exactly these.
 5. Existing environment variable names remain unchanged unless a separate configuration migration explicitly requires a rename.
 6. Internal Go packages use responsibility names such as `transport`, `repository`, `application`, and `domain`; avoid catch-all packages named `util`, `common`, or `misc` for new code.
 7. Compatibility aliases may remain temporarily, but they must be labeled as legacy wrappers and must delegate to the canonical unit. New code must never introduce another alias.
