@@ -123,7 +123,7 @@ pnpm run lint && pnpm run build
 
 ## 4. Secrets vs Centralized Configuration
 
-- **Secrets**: Strictly defined in `.env` / CI Secrets and runtime dashboards (`DATABASE_URL`, `API_KEY`, `JWT_SECRET`).
+- **Secrets**: Strictly defined in `.env` / CI Secrets and runtime dashboards (`DATABASE_URL`, `API_KEY`, `SESSION_SIGNING_KEY`).
 - **Operational Defaults**: Centralized in code modules.
 - Never hardcode secrets in CI workflow YAML or Git commits.
 
